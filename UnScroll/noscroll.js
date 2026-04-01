@@ -266,9 +266,16 @@
       goToPage(totalPages);
       return;
     }
-    if (key === "ArrowDown" || key === "ArrowUp") {
+    if (key === "ArrowDown") {
       e.preventDefault();
       e.stopPropagation();
+      goToPage(currentPage + 1);
+      return;
+    }
+    if (key === "ArrowUp") {
+      e.preventDefault();
+      e.stopPropagation();
+      goToPage(currentPage - 1);
       return;
     }
   }
