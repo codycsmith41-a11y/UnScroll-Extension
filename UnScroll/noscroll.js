@@ -124,10 +124,13 @@
 
     wrapper.style.cssText =
       "position: relative !important;" +
-      "top: 0px !important;" +
+      "top: 0 !important;" +
       "left: 0 !important;" +
       "width: 100% !important;" +
-      "padding-bottom: " + BAR_HEIGHT + "px !important;";
+      "padding-bottom: " + BAR_HEIGHT + "px !important;" +
+      "transform: translateY(0) !important;" +
+      "transition: transform 0.22s cubic-bezier(0.4,0,0.2,1) !important;" +
+      "will-change: transform !important;";
   }
 
   function killScrolling() {
@@ -314,7 +317,7 @@
       if (maxOffset < 0) { maxOffset = 0; }
       if (offset > maxOffset) { offset = maxOffset; }
 
-      wrapper.style.top = "-" + offset + "px";
+      wrapper.style.transform = "translateY(-" + offset + "px)";
     }
 
     window.scrollTo(0, 0);
