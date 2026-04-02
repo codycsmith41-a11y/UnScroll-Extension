@@ -209,10 +209,11 @@
     scrollAccumulator += delta;
 
     // Once accumulated scroll passes the threshold, change page
-    if (scrollAccumulator > SCROLL_THRESHOLD) {
+    var adaptiveThreshold = Math.abs(delta) < 20 ? 30 : SCROLL_THRESHOLD;
+    if (scrollAccumulator > adaptiveThreshold) {
       scrollAccumulator = 0;
       goToPage(currentPage + 1);
-    } else if (scrollAccumulator < -SCROLL_THRESHOLD) {
+    } else if (scrollAccumulator < -adaptiveThreshold) {
       scrollAccumulator = 0;
       goToPage(currentPage - 1);
     }
