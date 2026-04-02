@@ -526,6 +526,14 @@
       });
       obs.observe(wrapper, { childList: true, subtree: true });
     }
+
+    if (typeof ResizeObserver !== "undefined" && wrapper) {
+      new ResizeObserver(function () {
+        var old = totalPages;
+        calculatePages();
+        if (totalPages !== old) { updateBar(); }
+      }).observe(wrapper);
+    }
   }
 
   function initialize() {
