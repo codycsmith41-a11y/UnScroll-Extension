@@ -175,6 +175,15 @@
   }
 
   function setupEvents() {
+    document.getElementById("reset-defaults-btn").addEventListener("click", function () {
+      if (!window.confirm("Reset skip list to defaults?")) { return; }
+      skipList = DEFAULT_SKIP.slice();
+      saveSkipList(function () {
+        renderSkipList();
+        updateSiteStatus();
+      });
+    });
+
     document.getElementById("toggle-site-btn").addEventListener("click", function () {
       toggleCurrentSite();
     });
