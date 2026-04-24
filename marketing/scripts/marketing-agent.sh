@@ -16,11 +16,14 @@ log() {
 run_script() {
   local name="$1"
   local script="$2"
+  local rc
   log "START $name"
   if $PYTHON "$SCRIPT_DIR/$script" >> "$LOG_FILE" 2>&1; then
     log "OK    $name"
   else
-    log "FAIL  $name (exit $?)"
+    rc=$?
+    log "FAIL  $name (exit $rc)"
+    return "$rc"
   fi
 }
 

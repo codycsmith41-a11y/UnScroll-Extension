@@ -11,6 +11,7 @@ Usage:
 """
 
 import argparse
+import html
 import json
 import sys
 from datetime import date
@@ -79,7 +80,10 @@ def get_post_text(item: dict) -> str:
     if not content_file.exists():
         return f"[Content file not found: {item['file']}]"
 
-    content = content_file.read_text()
+    try:
+        content = content_file.read_text()
+    except OSError as exc:
+        return f"[Error reading {item['file']}: {exc}]"
     section = item.get("section", "full")
 
     if section == "full":
@@ -158,9 +162,9 @@ def run(dry_run: bool = False) -> int:
         header = (
             f"📬 <b>Post due{overdue_flag}</b> — {platform}{sub}\n"
             f"Due: {item['due_date']} | ID: {item['id']}\n"
-            f"Notes: {item.get('notes', '')}\n\n"
+            f"Notes: {html.escape(item.get('notes', ''))}\n\n"
             f"<b>Content (copy-paste):</b>\n"
-            f"<code>{post_text[:3000]}</code>"
+            f"<code>{html.escape(post_text[:3000])}</code>"
         )
 
         if dry_run:

@@ -13,6 +13,7 @@ Usage:
 """
 
 import argparse
+import html
 import json
 import os
 import sys
@@ -198,21 +199,22 @@ def scan(dry_run: bool = False) -> int:
                 if not matches_keywords(title_body):
                     continue
 
-                seen.add(post["id"])
-                found += 1
                 snippet = REPLY_SNIPPETS.get(sub_name, REPLY_SNIPPETS["default"])
                 msg = (
                     f"🎯 <b>Reddit opportunity</b> — r/{sub_name}\n\n"
-                    f"<b>{post['title']}</b>\n"
+                    f"<b>{html.escape(post['title'])}</b>\n"
                     f"Score: {post['score']} | Age: {age_hours:.1f}h\n"
-                    f"🔗 https://reddit.com{post['permalink']}\n\n"
+                    f"🔗 https://reddit.com{html.escape(post['permalink'])}\n\n"
                     f"<b>Suggested reply:</b>\n{snippet}"
                 )
 
                 if dry_run:
                     print(f"\n{'='*60}\n{msg}\n")
-                else:
-                    send_telegram(msg, build_keyboard(post["id"]))
+                    seen.add(post["id"])
+                    found += 1
+                elif send_telegram(msg, build_keyboard(post["id"])):
+                    seen.add(post["id"])
+                    found += 1
 
             # Rate-limit courtesy pause between subs
             time.sleep(1)

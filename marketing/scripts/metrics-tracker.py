@@ -13,6 +13,7 @@ Usage:
 import argparse
 import json
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 import requests
@@ -123,15 +124,12 @@ def run(dry_run: bool = False) -> None:
 
     if dry_run:
         print(msg)
-    else:
-        send_telegram(msg)
+    elif send_telegram(msg):
         state.setdefault("metrics", {})["github"] = {
             "stars": gh["stars"],
             "forks": gh["forks"],
             "open_issues": gh["open_issues"],
-            "last_checked": __import__("datetime")
-            .datetime.now(__import__("datetime").timezone.utc)
-            .isoformat(),
+            "last_checked": datetime.now(timezone.utc).isoformat(),
         }
         save_state(state)
 
