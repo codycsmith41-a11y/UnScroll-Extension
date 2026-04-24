@@ -1,0 +1,98 @@
+[
+  {
+    "id": "q001",
+    "platform": "reddit",
+    "subreddit": "nosurf",
+    "file": "marketing/reddit-posts.md",
+    "section": "r/nosurf",
+    "due_date": "2026-04-25",
+    "status": "pending",
+    "notes": "High-value sub — core audience. Post in morning 9-11am."
+  },
+  {
+    "id": "q002",
+    "platform": "reddit",
+    "subreddit": "chrome",
+    "file": "marketing/reddit-posts.md",
+    "section": "r/chrome",
+    "due_date": "2026-04-28",
+    "status": "pending",
+    "notes": "Extension launch post. Space 3+ days from q001."
+  },
+  {
+    "id": "q003",
+    "platform": "reddit",
+    "subreddit": "productivity",
+    "file": "marketing/reddit-posts.md",
+    "section": "r/productivity",
+    "due_date": "2026-05-01",
+    "status": "pending",
+    "notes": "Mainstream crossover. Frame as focus/stopping-point tool."
+  },
+  {
+    "id": "q004",
+    "platform": "devto",
+    "file": "marketing/devto-article.md",
+    "section": "full",
+    "due_date": "2026-05-03",
+    "status": "pending",
+    "notes": "Publish article. No karma requirement. Good for SEO."
+  },
+  {
+    "id": "q005",
+    "platform": "hn",
+    "file": "marketing/hn-post.md",
+    "section": "full",
+    "due_date": "2026-05-07",
+    "status": "pending",
+    "notes": "Show HN. Submit weekday 9am-12pm ET. Verify unscrolldev account karma first."
+  },
+  {
+    "id": "q006",
+    "platform": "producthunt",
+    "file": "marketing/product-hunt.md",
+    "section": "full",
+    "due_date": "2026-05-12",
+    "status": "pending",
+    "notes": "Launch day. Best Tue-Thu. Needs CWS URL filled in first."
+  },
+  {
+    "id": "q007",
+    "platform": "twitter",
+    "file": "marketing/twitter-thread.md",
+    "section": "launch-thread",
+    "due_date": "2026-05-12",
+    "status": "pending",
+    "notes": "Post same day as Product Hunt for cross-promotion."
+  },
+  {
+    "id": "q008",
+    "platform": "reddit",
+    "subreddit": "webdev",
+    "file": "marketing/reddit-posts.md",
+    "section": "r/webdev",
+    "due_date": "2026-05-15",
+    "status": "pending",
+    "notes": "Technical Show r/webdev post. Good after HN success for credibility."
+  },
+  {
+    "id": "q009",
+    "platform": "reddit",
+    "subreddit": "accessibility",
+    "file": "marketing/reddit-posts.md",
+    "section": "r/webdev",
+    "due_date": "2026-05-18",
+    "status": "pending",
+    "notes": "WCAG angle — infinite scroll is an a11y failure. Adapt r/webdev post with a11y framing."
+  },
+  {
+    "id": "q010",
+    "platform": "reddit",
+    "subreddit": "digitalminimalism",
+    "file": "marketing/reddit-posts.md",
+    "section": "r/nosurf",
+    "due_date": "2026-05-20",
+    "status": "pending",
+    "notes": "Similar to r/nosurf audience. Reuse/adapt nosurf post."
+  }
+]
