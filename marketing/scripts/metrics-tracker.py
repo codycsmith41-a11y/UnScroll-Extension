@@ -11,42 +11,20 @@ Usage:
 """
 
 import argparse
-import json
 import sys
 from datetime import datetime, timezone
-from pathlib import Path
 
 import requests
 
-# ── Config ──────────────────────────────────────────────────────────────────
+from _shared import load_state, save_state, send_telegram
 
-STATE_FILE = Path(__file__).parent.parent / "campaign-state.json"
+# ── Config ──────────────────────────────────────────────────────────────────
 
 GITHUB_REPO = "codycsmith41-a11y/UnScroll-Extension"
 GITHUB_API = f"https://api.github.com/repos/{GITHUB_REPO}"
 
-TELEGRAM_BOT = (
-    "https://api.telegram.org/bot8297377243:AAFCVuNnSyZTYHStv0Qmqoq95qLQabOrHXk"
-)
-TELEGRAM_CHAT = "591320642"
-
 # CWS listing page — selector may break as Google updates the page
 CWS_URL = "https://chromewebstore.google.com/detail/unscroll-unscroll-the-internet/[CWS_ID_PENDING]"
-
-# ── State ────────────────────────────────────────────────────────────────────
-
-
-def load_state() -> dict:
-    if STATE_FILE.exists():
-        return json.loads(STATE_FILE.read_text())
-    return {"seen_reddit_ids": [], "posted": [], "metrics": {}}
-
-
-def save_state(state: dict) -> None:
-    tmp = STATE_FILE.with_suffix(".tmp")
-    tmp.write_text(json.dumps(state, indent=2))
-    tmp.rename(STATE_FILE)
-
 
 # ── Fetch ────────────────────────────────────────────────────────────────────
 
@@ -90,19 +68,6 @@ def delta_str(current: int, previous: int | None) -> str:
         return " (no change)"
     sign = "+" if diff > 0 else ""
     return f" ({sign}{diff})"
-
-
-def send_telegram(text: str) -> bool:
-    try:
-        r = requests.post(
-            f"{TELEGRAM_BOT}/sendMessage",
-            json={"chat_id": TELEGRAM_CHAT, "text": text, "parse_mode": "HTML"},
-            timeout=10,
-        )
-        return r.json().get("ok", False)
-    except Exception as exc:
-        print(f"Telegram error: {exc}", file=sys.stderr)
-        return False
 
 
 # ── Main ─────────────────────────────────────────────────────────────────────

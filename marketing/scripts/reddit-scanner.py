@@ -14,27 +14,19 @@ Usage:
 
 import argparse
 import html
-import json
 import os
 import sys
 import time
-from pathlib import Path
 
 import requests
 
-# ── Config ──────────────────────────────────────────────────────────────────
+from _shared import load_state, save_state, send_telegram
 
-STATE_FILE = Path(__file__).parent.parent / "campaign-state.json"
+# ── Config ──────────────────────────────────────────────────────────────────
 
 REDDIT_CLIENT_ID = os.environ.get("REDDIT_CLIENT_ID", "")
 REDDIT_CLIENT_SECRET = os.environ.get("REDDIT_CLIENT_SECRET", "")
 REDDIT_USER_AGENT = "UnScroll:marketing-scanner:v1.0 (by /u/unscrolldev)"
-
-TELEGRAM_BOT = os.environ.get(
-    "TELEGRAM_BOT",
-    "https://api.telegram.org/bot8297377243:AAFCVuNnSyZTYHStv0Qmqoq95qLQabOrHXk",
-)
-TELEGRAM_CHAT = os.environ.get("TELEGRAM_CHAT", "591320642")
 
 KEYWORDS = [
     "infinite scroll",
@@ -80,33 +72,6 @@ REPLY_SNIPPETS = {
 }
 
 # ── State ────────────────────────────────────────────────────────────────────
-
-
-def load_state() -> dict:
-    if STATE_FILE.exists():
-        return json.loads(STATE_FILE.read_text())
-    return {"seen_reddit_ids": [], "posted": [], "metrics": {}}
-
-
-def save_state(state: dict) -> None:
-    tmp = STATE_FILE.with_suffix(".tmp")
-    tmp.write_text(json.dumps(state, indent=2))
-    tmp.rename(STATE_FILE)
-
-
-# ── Telegram ─────────────────────────────────────────────────────────────────
-
-
-def send_telegram(text: str, reply_markup: dict | None = None) -> bool:
-    payload: dict = {"chat_id": TELEGRAM_CHAT, "text": text, "parse_mode": "HTML"}
-    if reply_markup:
-        payload["reply_markup"] = json.dumps(reply_markup)
-    try:
-        r = requests.post(f"{TELEGRAM_BOT}/sendMessage", json=payload, timeout=10)
-        return r.json().get("ok", False)
-    except Exception as exc:
-        print(f"Telegram error: {exc}", file=sys.stderr)
-        return False
 
 
 def build_keyboard(post_id: str) -> dict:

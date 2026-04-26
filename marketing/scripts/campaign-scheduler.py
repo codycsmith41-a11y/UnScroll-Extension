@@ -12,44 +12,28 @@ Usage:
 
 import argparse
 import html
-import json
 import sys
 from datetime import date
 from pathlib import Path
 
-import requests
+from _shared import load_state, save_state, send_telegram
 
 # ── Config ──────────────────────────────────────────────────────────────────
 
 SCRIPT_DIR = Path(__file__).parent
 MARKETING_DIR = SCRIPT_DIR.parent
 QUEUE_FILE = MARKETING_DIR / "campaign-queue.json"
-STATE_FILE = MARKETING_DIR / "campaign-state.json"
-
-TELEGRAM_BOT = (
-    "https://api.telegram.org/bot8297377243:AAFCVuNnSyZTYHStv0Qmqoq95qLQabOrHXk"
-)
-TELEGRAM_CHAT = "591320642"
-
-# ── State ────────────────────────────────────────────────────────────────────
 
 
-def load_state() -> dict:
-    if STATE_FILE.exists():
-        return json.loads(STATE_FILE.read_text())
-    return {"seen_reddit_ids": [], "posted": [], "metrics": {}}
-
-
-def save_state(state: dict) -> None:
-    tmp = STATE_FILE.with_suffix(".tmp")
-    tmp.write_text(json.dumps(state, indent=2))
-    tmp.rename(STATE_FILE)
+# ── Queue ────────────────────────────────────────────────────────────────────
 
 
 def load_queue() -> list[dict]:
     if not QUEUE_FILE.exists():
         print(f"Queue file not found: {QUEUE_FILE}", file=sys.stderr)
         sys.exit(1)
+    import json
+
     return json.loads(QUEUE_FILE.read_text())
 
 
@@ -93,24 +77,7 @@ def get_post_text(item: dict) -> str:
     return extracted if extracted else content[:2000]
 
 
-# ── Telegram ─────────────────────────────────────────────────────────────────
-
-
-def send_telegram(text: str, reply_markup: dict | None = None) -> bool:
-    payload: dict = {
-        "chat_id": TELEGRAM_CHAT,
-        "text": text,
-        "parse_mode": "HTML",
-        "disable_web_page_preview": True,
-    }
-    if reply_markup:
-        payload["reply_markup"] = json.dumps(reply_markup)
-    try:
-        r = requests.post(f"{TELEGRAM_BOT}/sendMessage", json=payload, timeout=10)
-        return r.json().get("ok", False)
-    except Exception as exc:
-        print(f"Telegram error: {exc}", file=sys.stderr)
-        return False
+# ── Keyboard ──────────────────────────────────────────────────────────────────
 
 
 def build_keyboard(item_id: str) -> dict:
@@ -135,7 +102,7 @@ def is_due(item: dict) -> tuple[bool, bool]:
     return (due <= today, due < today)
 
 
-def already_posted(item: dict, state: dict) -> bool:
+def already_notified(item: dict, state: dict) -> bool:
     return any(p.get("queue_id") == item["id"] for p in state.get("posted", []))
 
 
@@ -147,7 +114,7 @@ def run(dry_run: bool = False) -> int:
     for item in queue:
         if item["status"] in ("posted", "skipped"):
             continue
-        if already_posted(item, state):
+        if already_notified(item, state):
             continue
 
         due, overdue = is_due(item)
@@ -169,10 +136,24 @@ def run(dry_run: bool = False) -> int:
 
         if dry_run:
             print(f"\n{'='*60}\n{header}\n")
+            sent += 1
+        elif send_telegram(
+            header, build_keyboard(item["id"]), disable_web_page_preview=True
+        ):
+            state["posted"].append(
+                {
+                    "queue_id": item["id"],
+                    "status": "notified",
+                    "notified_date": str(date.today()),
+                }
+            )
+            save_state(state)
+            sent += 1
         else:
-            send_telegram(header, build_keyboard(item["id"]))
-
-        sent += 1
+            print(
+                f"Telegram failed for {item['id']} — skipping state update",
+                file=sys.stderr,
+            )
 
     return sent
 
