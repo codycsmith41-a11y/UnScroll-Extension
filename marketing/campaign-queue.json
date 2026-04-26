@@ -34,9 +34,9 @@
     "platform": "devto",
     "file": "marketing/devto-article.md",
     "section": "full",
-    "due_date": "2026-05-03",
-    "status": "pending",
-    "notes": "Publish article. No karma requirement. Good for SEO."
+    "due_date": "2026-04-25",
+    "status": "posted",
+    "notes": "Published 2026-04-25 via dev.to REST API."
   },
   {
     "id": "q005",

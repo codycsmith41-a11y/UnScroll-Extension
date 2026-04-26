@@ -1,4 +1,4 @@
-# Twitter/X Thread — Ready to Post
+# Twitter/X Thread: Ready to Post
 
 **Account name:** UnScroll  
 **Bio:** Turns infinite scroll into numbered pages on any website. Free Chrome extension. Open source.  
@@ -8,23 +8,23 @@
 
 ## Launch Thread
 
-1/ Infinite scroll has no stopping points. That's a feature for the platform, not you. I built UnScroll to fix it — numbered pagination on every website, in your browser.
+1/ Infinite scroll has no stopping points. That is a feature for the platform, not you. I built UnScroll to fix it. Numbered pagination on every website, in your browser.
 
 2/ Install it and every feed gets this at the bottom:
 
 ‹ 1 2 3 … 47 ›
 
-Reddit, Twitter, YouTube, Wikipedia, Gmail, ChatGPT — everything paginated.
+Reddit, Twitter, YouTube, Wikipedia, Gmail, ChatGPT. Everything paginated.
 
 3/ Ctrl+← and Ctrl+→ to flip pages without touching the mouse. Sub-panels (like Wikipedia's TOC or chat sidebars) get their own smaller nav bar.
 
-4/ It's free, open source, and collects nothing. No account required. Works on any website with a scrollable area.
+4/ It is free, open source, and collects nothing. No account required. Works on any website with a scrollable area.
 
 Chrome Web Store → [CWS_URL_PENDING]
 
 GitHub → https://github.com/codycsmith41-a11y/UnScroll-Extension
 
-5/ The weird thing about infinite scroll is we accepted it universally, even though it's clearly worse for reading, recall, and stopping. Books have pages. Newspapers have sections. Feeds shouldn't be endless.
+5/ The weird thing about infinite scroll is we accepted it universally, even though it is clearly worse for reading, recall, and stopping. Books have pages. Newspapers have sections. Feeds should not be endless.
 
 UnScroll puts that back.
 
@@ -40,7 +40,7 @@ CWS: [link]
 
 "Reddit with page numbers is a completely different experience. You actually know where you are."
 
-UnScroll — [CWS_URL_PENDING]
+UnScroll: [CWS_URL_PENDING]
 
 ---
 

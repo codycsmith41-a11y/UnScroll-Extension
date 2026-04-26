@@ -1,23 +1,23 @@
-# Reddit Posts — Ready to Submit
+# Reddit Posts: Ready to Submit
 
 ---
 
 ## r/chrome
 
-**Title:** UnScroll – Chrome extension that replaces infinite scroll with numbered pages on any website
+**Title:** UnScroll: Chrome extension that replaces infinite scroll with numbered pages on any website
 
-Tired of infinite scroll? I built UnScroll — it adds numbered page navigation to every scrollable area on every website.
+Tired of infinite scroll? I built UnScroll. It adds numbered page navigation to every scrollable area on every website.
 
 Install it and every feed looks like this:
 `‹ 1 2 3 … 47 ›`
 
-Works on Reddit, Twitter, YouTube, Wikipedia, Gmail, ChatGPT, Gemini, LinkedIn — everywhere.
+Works on Reddit, Twitter, YouTube, Wikipedia, Gmail, ChatGPT, Gemini, LinkedIn. Everywhere.
 
 Also includes: greyscale mode, disable autoplay, mute notification badges, hide like counts, text-only mode.
 
 Keyboard shortcuts: **Z / X** (right-hand mouse friendly) or arrow keys.
 
-Free and open source — no account, no tracking.
+Free and open source. No account, no tracking.
 
 **Install:** [CWS_URL_PENDING]
 **Source:** https://github.com/codycsmith41-a11y/UnScroll-Extension
@@ -26,11 +26,11 @@ Free and open source — no account, no tracking.
 
 ## r/nosurf
 
-**Title:** Platforms removed the Next Page button because it costs them money — here's a tool that puts it back
+**Title:** Platforms removed the Next Page button because it costs them money. Here is a tool that puts it back.
 
-When platforms switched to infinite scroll, session times went up — NBC saw 30% more mobile pageviews, Quartz saw 50% more stories per session. That's not accidental — it's how platforms extract more time than you'd otherwise give.
+When platforms switched to infinite scroll, session times went up. NBC saw 30% more mobile pageviews, Quartz saw 50% more stories per session. That is not accidental. It is how platforms extract more time than you would otherwise give.
 
-I built UnScroll, a Chrome extension that turns infinite scroll back into numbered pages on any website. Reddit, Twitter, YouTube, everything. When you reach the end of a page, there's a moment of decision — you choose to continue or stop. That's what infinite scroll removes.
+I built UnScroll, a Chrome extension that turns infinite scroll back into numbered pages on any website. Reddit, Twitter, YouTube, everything. When you reach the end of a page, there is a moment of decision. You choose to continue or stop. That is what infinite scroll removes.
 
 It also blocks autoplay, mutes notification badges, optionally renders everything in greyscale (less stimulating), and strips social media images/videos if you want text-only feeds.
 
@@ -47,11 +47,11 @@ Free, open source, no data collection.
 
 ## r/productivity
 
-**Title:** I replaced infinite scroll with numbered pages on every website — and it actually changed how I browse
+**Title:** I replaced infinite scroll with numbered pages on every website. It actually changed how I browse.
 
-The thing about infinite scroll is that it removes stopping points by design. There's never a natural moment to stop — the content just continues.
+The thing about infinite scroll is that it removes stopping points by design. There is never a natural moment to stop. The content just continues.
 
-I built UnScroll, a Chrome extension that puts page numbers back on every website. Now when I'm on Reddit I'm on "page 3 of r/productivity." When I'm done with it I close it. That's it.
+I built UnScroll, a Chrome extension that puts page numbers back on every website. Now when I am on Reddit I am on "page 3 of r/productivity." When I am done with it I close it. That is it.
 
 Features: numbered pagination everywhere, Z/X keyboard shortcuts, greyscale mode, disable autoplay, mute notification counts, hide like metrics, text-only feeds.
 
@@ -63,7 +63,7 @@ Free, open source.
 
 ## r/webdev
 
-**Title:** Show r/webdev: Chrome MV3 extension that paginates any scrollable element on any page — technical writeup
+**Title:** Show r/webdev: Chrome MV3 extension that paginates any scrollable element on any page, with a technical writeup
 
 Built a Chrome MV3 content script that replaces infinite scroll with numbered pagination on any page. Some notes on what made it interesting:
 
@@ -75,7 +75,7 @@ Built a Chrome MV3 content script that replaces infinite scroll with numbered pa
 
 **Sub-scroll detection:** Second pass finds nested scrollable elements (sidebars, TOC panels, chat history lists). Width-aware: containers < 220px get arrows-only, wider get full numbered buttons.
 
-**Form typing guard:** Walks full DOM tree for `contentEditable` + ARIA roles `textbox`/`searchbox`/`combobox` before intercepting keyboard shortcuts — so Z/X never fires in compose boxes or editors.
+**Form typing guard:** Walks full DOM tree for `contentEditable` + ARIA roles `textbox`/`searchbox`/`combobox` before intercepting keyboard shortcuts, so Z/X never fires in compose boxes or editors.
 
 **Autoplay blocking:** `MutationObserver` on `document.body` catches dynamically-injected `<video>` elements, removes `autoplay` attr, calls `.pause()`.
 
