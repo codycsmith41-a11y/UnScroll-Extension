@@ -255,7 +255,12 @@
     if (!container) {
       return;
     }
-    stepHeight = container.clientHeight - 0; // bar overlays body, not container
+    // The pagination bar is fixed at the bottom of the viewport and
+    // overlaps the container's last BAR_HEIGHT pixels. Subtracting
+    // here keeps every page-sized jump aligned with the actually-
+    // visible content area, otherwise the last 56px of each page
+    // hides under the bar.
+    stepHeight = container.clientHeight - BAR_HEIGHT;
     if (stepHeight < 100) {
       stepHeight = 400;
     }
