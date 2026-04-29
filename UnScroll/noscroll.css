@@ -12,4 +12,9 @@ html.noscroll-active body {
   position: relative !important;
   width: 100% !important;
   overflow: visible !important;
+  transition: none !important;
+}
+
+.noscroll-container-target {
+  scroll-behavior: auto !important;
 }

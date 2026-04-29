@@ -13,7 +13,7 @@
     "maps.google.com",
     "figma.com",
     "codepen.io",
-    "codesandbox.io"
+    "codesandbox.io",
   ];
 
   var BAR_HEIGHT = 56;
@@ -127,21 +127,23 @@
       "top: 0 !important;" +
       "left: 0 !important;" +
       "width: 100% !important;" +
-      "padding-bottom: " + BAR_HEIGHT + "px !important;" +
-      "transform: translateY(0) !important;" +
-      "transition: transform 0.22s cubic-bezier(0.4,0,0.2,1) !important;" +
-      "will-change: transform !important;";
+      "padding-bottom: " +
+      BAR_HEIGHT +
+      "px !important;" +
+      "transform: translateY(0) !important;";
   }
 
   function killScrolling() {
     document.documentElement.classList.add("noscroll-active");
 
     document.addEventListener("wheel", handleWheel, {
-      passive: false, capture: true
+      passive: false,
+      capture: true,
     });
 
     document.addEventListener("touchmove", stopEvent, {
-      passive: false, capture: true
+      passive: false,
+      capture: true,
     });
 
     document.addEventListener("keydown", handleKeys, { capture: true });
@@ -150,32 +152,42 @@
     var touchStartY = 0;
     var touchHandled = false;
 
-    document.addEventListener("touchstart", function (e) {
-      if (e.target && e.target.closest && e.target.closest("#noscroll-bar")) {
-        return;
-      }
-      if (e.touches && e.touches.length === 1) {
-        touchStartY = e.touches[0].clientY;
-        touchHandled = false;
-      }
-    }, { passive: true, capture: true });
+    document.addEventListener(
+      "touchstart",
+      function (e) {
+        if (e.target && e.target.closest && e.target.closest("#noscroll-bar")) {
+          return;
+        }
+        if (e.touches && e.touches.length === 1) {
+          touchStartY = e.touches[0].clientY;
+          touchHandled = false;
+        }
+      },
+      { passive: true, capture: true },
+    );
 
-    document.addEventListener("touchend", function (e) {
-      if (touchHandled) { return; }
-      if (e.changedTouches && e.changedTouches.length === 1) {
-        var touchEndY = e.changedTouches[0].clientY;
-        var diff = touchStartY - touchEndY;
+    document.addEventListener(
+      "touchend",
+      function (e) {
+        if (touchHandled) {
+          return;
+        }
+        if (e.changedTouches && e.changedTouches.length === 1) {
+          var touchEndY = e.changedTouches[0].clientY;
+          var diff = touchStartY - touchEndY;
 
-        if (Math.abs(diff) > 50) {
-          touchHandled = true;
-          if (diff > 0) {
-            goToPage(currentPage + 1);
-          } else {
-            goToPage(currentPage - 1);
+          if (Math.abs(diff) > 50) {
+            touchHandled = true;
+            if (diff > 0) {
+              goToPage(currentPage + 1);
+            } else {
+              goToPage(currentPage - 1);
+            }
           }
         }
-      }
-    }, { passive: true, capture: true });
+      },
+      { passive: true, capture: true },
+    );
 
     setInterval(function () {
       if (window.scrollY !== 0 || window.scrollX !== 0) {
@@ -183,9 +195,13 @@
       }
     }, 50);
 
-    window.addEventListener("scroll", function () {
-      window.scrollTo(0, 0);
-    }, { capture: true });
+    window.addEventListener(
+      "scroll",
+      function () {
+        window.scrollTo(0, 0);
+      },
+      { capture: true },
+    );
   }
 
   function handleWheel(e) {
@@ -223,8 +239,7 @@
   }
 
   function stopEvent(e) {
-    if (e.target && e.target.closest &&
-        e.target.closest("#noscroll-bar")) {
+    if (e.target && e.target.closest && e.target.closest("#noscroll-bar")) {
       return;
     }
     e.preventDefault();
@@ -296,7 +311,7 @@
     } else {
       contentHeight = Math.max(
         document.body.scrollHeight || 0,
-        document.documentElement.scrollHeight || 0
+        document.documentElement.scrollHeight || 0,
       );
     }
 
@@ -306,15 +321,21 @@
       totalPages = Math.ceil(contentHeight / stepHeight);
     }
 
-    if (totalPages < 1) { totalPages = 1; }
+    if (totalPages < 1) {
+      totalPages = 1;
+    }
     if (currentPage > totalPages) {
       currentPage = totalPages;
     }
   }
 
   function goToPage(page) {
-    if (page < 1) { page = 1; }
-    if (page > totalPages) { page = totalPages; }
+    if (page < 1) {
+      page = 1;
+    }
+    if (page > totalPages) {
+      page = totalPages;
+    }
 
     currentPage = page;
 
@@ -322,8 +343,12 @@
       var offset = (currentPage - 1) * stepHeight;
 
       var maxOffset = contentHeight - stepHeight;
-      if (maxOffset < 0) { maxOffset = 0; }
-      if (offset > maxOffset) { offset = maxOffset; }
+      if (maxOffset < 0) {
+        maxOffset = 0;
+      }
+      if (offset > maxOffset) {
+        offset = maxOffset;
+      }
 
       wrapper.style.transform = "translateY(-" + offset + "px)";
     }
@@ -340,27 +365,34 @@
 
     var barEl = document.createElement("div");
     barEl.id = "noscroll-bar";
-    barEl.setAttribute("style",
+    barEl.setAttribute(
+      "style",
       "position: fixed !important;" +
-      "bottom: 0 !important;" +
-      "left: 0 !important;" +
-      "width: 100vw !important;" +
-      "height: " + BAR_HEIGHT + "px !important;" +
-      "min-height: " + BAR_HEIGHT + "px !important;" +
-      "max-height: " + BAR_HEIGHT + "px !important;" +
-      "background: #1a1a2e !important;" +
-      "display: flex !important;" +
-      "flex-direction: row !important;" +
-      "justify-content: center !important;" +
-      "align-items: center !important;" +
-      "gap: 6px !important;" +
-      "z-index: 2147483647 !important;" +
-      "border-top: 2px solid #4361ee !important;" +
-      "font-family: -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif !important;" +
-      "box-shadow: 0 -4px 20px rgba(0,0,0,0.4) !important;" +
-      "padding: 0 10px !important;" +
-      "overflow: hidden !important;" +
-      "pointer-events: auto !important;"
+        "bottom: 0 !important;" +
+        "left: 0 !important;" +
+        "width: 100vw !important;" +
+        "height: " +
+        BAR_HEIGHT +
+        "px !important;" +
+        "min-height: " +
+        BAR_HEIGHT +
+        "px !important;" +
+        "max-height: " +
+        BAR_HEIGHT +
+        "px !important;" +
+        "background: #1a1a2e !important;" +
+        "display: flex !important;" +
+        "flex-direction: row !important;" +
+        "justify-content: center !important;" +
+        "align-items: center !important;" +
+        "gap: 6px !important;" +
+        "z-index: 2147483647 !important;" +
+        "border-top: 2px solid #4361ee !important;" +
+        "font-family: -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif !important;" +
+        "box-shadow: 0 -4px 20px rgba(0,0,0,0.4) !important;" +
+        "padding: 0 10px !important;" +
+        "overflow: hidden !important;" +
+        "pointer-events: auto !important;",
     );
 
     document.body.appendChild(barEl);
@@ -377,27 +409,38 @@
     var op = isDisabled ? "0.3" : "1";
     var cur = isDisabled ? "not-allowed" : "pointer";
 
-    btn.setAttribute("style",
+    btn.setAttribute(
+      "style",
       "display:inline-block !important;" +
-      "padding:7px 14px !important;" +
-      "margin:0 !important;" +
-      "border:1px solid #4361ee !important;" +
-      "background:" + bg + " !important;" +
-      "color:" + col + " !important;" +
-      "border-radius:5px !important;" +
-      "cursor:" + cur + " !important;" +
-      "font-size:13px !important;" +
-      "font-weight:" + fw + " !important;" +
-      "opacity:" + op + " !important;" +
-      "font-family:-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif !important;" +
-      "line-height:1.2 !important;" +
-      "white-space:nowrap !important;" +
-      "min-width:36px !important;" +
-      "height:34px !important;" +
-      "pointer-events:auto !important;" +
-      "position:static !important;" +
-      "text-decoration:none !important;" +
-      "float:none !important;"
+        "padding:7px 14px !important;" +
+        "margin:0 !important;" +
+        "border:1px solid #4361ee !important;" +
+        "background:" +
+        bg +
+        " !important;" +
+        "color:" +
+        col +
+        " !important;" +
+        "border-radius:5px !important;" +
+        "cursor:" +
+        cur +
+        " !important;" +
+        "font-size:13px !important;" +
+        "font-weight:" +
+        fw +
+        " !important;" +
+        "opacity:" +
+        op +
+        " !important;" +
+        "font-family:-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif !important;" +
+        "line-height:1.2 !important;" +
+        "white-space:nowrap !important;" +
+        "min-width:36px !important;" +
+        "height:34px !important;" +
+        "pointer-events:auto !important;" +
+        "position:static !important;" +
+        "text-decoration:none !important;" +
+        "float:none !important;",
     );
 
     if (!isDisabled) {
@@ -427,85 +470,106 @@
     var pages = [];
     var i;
     if (total <= 9) {
-      for (i = 1; i <= total; i++) { pages.push(i); }
+      for (i = 1; i <= total; i++) {
+        pages.push(i);
+      }
       return pages;
     }
     pages.push(1);
-    if (current > 4) { pages.push("dots"); }
+    if (current > 4) {
+      pages.push("dots");
+    }
     var s = current - 2;
-    if (s < 2) { s = 2; }
+    if (s < 2) {
+      s = 2;
+    }
     var end = current + 2;
-    if (end > total - 1) { end = total - 1; }
-    for (i = s; i <= end; i++) { pages.push(i); }
-    if (current < total - 3) { pages.push("dots"); }
+    if (end > total - 1) {
+      end = total - 1;
+    }
+    for (i = s; i <= end; i++) {
+      pages.push(i);
+    }
+    if (current < total - 3) {
+      pages.push("dots");
+    }
     pages.push(total);
     return pages;
   }
 
   function updateBar() {
     var barEl = document.getElementById("noscroll-bar");
-    if (!barEl) { return; }
+    if (!barEl) {
+      return;
+    }
 
     while (barEl.firstChild) {
       barEl.removeChild(barEl.firstChild);
     }
 
     barEl.appendChild(makeBtn("First", 1, false, currentPage === 1));
-    barEl.appendChild(makeBtn("Prev", currentPage - 1, false, currentPage === 1));
+    barEl.appendChild(
+      makeBtn("Prev", currentPage - 1, false, currentPage === 1),
+    );
 
     var pages = getPageNumbers(currentPage, totalPages);
     for (var i = 0; i < pages.length; i++) {
       if (pages[i] === "dots") {
         var d = document.createElement("span");
         d.textContent = "...";
-        d.setAttribute("style",
+        d.setAttribute(
+          "style",
           "color:#666 !important;" +
-          "padding:0 2px !important;" +
-          "font-size:14px !important;"
+            "padding:0 2px !important;" +
+            "font-size:14px !important;",
         );
         barEl.appendChild(d);
       } else {
-        barEl.appendChild(makeBtn(
-          String(pages[i]),
-          pages[i],
-          pages[i] === currentPage,
-          false
-        ));
+        barEl.appendChild(
+          makeBtn(String(pages[i]), pages[i], pages[i] === currentPage, false),
+        );
       }
     }
 
-    barEl.appendChild(makeBtn("Next", currentPage + 1, false, currentPage === totalPages));
-    barEl.appendChild(makeBtn("Last", totalPages, false, currentPage === totalPages));
+    barEl.appendChild(
+      makeBtn("Next", currentPage + 1, false, currentPage === totalPages),
+    );
+    barEl.appendChild(
+      makeBtn("Last", totalPages, false, currentPage === totalPages),
+    );
 
     var info = document.createElement("span");
     info.textContent = "Page " + currentPage + " / " + totalPages;
-    info.setAttribute("style",
+    info.setAttribute(
+      "style",
       "color:#a0a0a0 !important;" +
-      "font-size:11px !important;" +
-      "font-family:-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif !important;" +
-      "margin-left:10px !important;" +
-      "white-space:nowrap !important;"
+        "font-size:11px !important;" +
+        "font-family:-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif !important;" +
+        "margin-left:10px !important;" +
+        "white-space:nowrap !important;",
     );
     barEl.appendChild(info);
   }
 
   function showNotice() {
     var n = document.createElement("div");
-    n.textContent = "Unscroll active. Scroll, swipe, or use arrow keys to turn pages.";
-    n.setAttribute("style",
+    n.textContent =
+      "Unscroll active. Scroll, swipe, or use arrow keys to turn pages.";
+    n.setAttribute(
+      "style",
       "position:fixed !important;" +
-      "top:16px !important;" +
-      "right:16px !important;" +
-      "background:rgba(26,26,46,0.95) !important;" +
-      "color:#e0e0e0 !important;" +
-      "padding:12px 20px !important;" +
-      "border-radius:8px !important;" +
-      "border:1px solid #4361ee !important;" +
-      "z-index:2147483647 !important;" +
-      "font-family:-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif !important;" +
-      "font-size:13px !important;" +
-      "box-shadow:0 4px 20px rgba(0,0,0,0.4) !important;" +
-      "max-width:300px !important;"
+        "top:16px !important;" +
+        "right:16px !important;" +
+        "background:rgba(26,26,46,0.95) !important;" +
+        "color:#e0e0e0 !important;" +
+        "padding:12px 20px !important;" +
+        "border-radius:8px !important;" +
+        "border:1px solid #4361ee !important;" +
+        "z-index:2147483647 !important;" +
+        "font-family:-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif !important;" +
+        "font-size:13px !important;" +
+        "box-shadow:0 4px 20px rgba(0,0,0,0.4) !important;" +
+        "max-width:300px !important;",
     );
     document.body.appendChild(n);
 
@@ -513,7 +577,9 @@
       n.style.opacity = "0";
       n.style.transition = "opacity 0.5s ease";
       setTimeout(function () {
-        if (n.parentNode) { n.parentNode.removeChild(n); }
+        if (n.parentNode) {
+          n.parentNode.removeChild(n);
+        }
       }, 600);
     }, 3000);
   }
@@ -542,14 +608,20 @@
       new ResizeObserver(function () {
         var old = totalPages;
         calculatePages();
-        if (totalPages !== old) { updateBar(); }
+        if (totalPages !== old) {
+          updateBar();
+        }
       }).observe(wrapper);
     }
   }
 
   function initialize() {
-    if (isInitialized) { return; }
-    if (!document.body) { return; }
+    if (isInitialized) {
+      return;
+    }
+    if (!document.body) {
+      return;
+    }
     isInitialized = true;
 
     wrapContent();
@@ -585,7 +657,6 @@
 
   checkAndStart();
 
-
   // =============================================
   // SPA NAVIGATION SUPPORT
   // =============================================
@@ -598,18 +669,25 @@
         }
         wrapper = null;
         var bar = document.getElementById("noscroll-bar");
-        if (bar && bar.parentNode) { bar.parentNode.removeChild(bar); }
+        if (bar && bar.parentNode) {
+          bar.parentNode.removeChild(bar);
+        }
         currentPage = 1;
-        totalPages  = 1;
+        totalPages = 1;
         initialize();
       }, 600);
     }
-    var _push    = history.pushState.bind(history);
+    var _push = history.pushState.bind(history);
     var _replace = history.replaceState.bind(history);
-    history.pushState    = function () { _push.apply(history, arguments);    onNav(); };
-    history.replaceState = function () { _replace.apply(history, arguments); onNav(); };
-    window.addEventListener("popstate",   onNav);
+    history.pushState = function () {
+      _push.apply(history, arguments);
+      onNav();
+    };
+    history.replaceState = function () {
+      _replace.apply(history, arguments);
+      onNav();
+    };
+    window.addEventListener("popstate", onNav);
     window.addEventListener("hashchange", onNav);
-  }());
-
+  })();
 })();
