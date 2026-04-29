@@ -1,9 +1,20 @@
 {
   "manifest_version": 3,
   "name": "Unscroll - Unscroll the Internet",
-  "version": "3.0",
+  "version": "3.1",
   "description": "Eliminates infinite scroll from every website. Browse the web in pages, like reading a book. Free and open source.",
   "permissions": ["storage", "activeTab", "tabs"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "toggle-pagination": {
+      "suggested_key": {
+        "default": "Alt+Shift+P"
+      },
+      "description": "Toggle Unscroll pagination on/off for current site"
+    }
+  },
   "content_scripts": [
     {
       "matches": ["<all_urls>"],
