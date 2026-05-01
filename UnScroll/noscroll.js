@@ -612,4 +612,31 @@
     window.addEventListener("hashchange", onNav);
   }());
 
+
+  // =============================================
+  // SPA NAVIGATION SUPPORT
+  // =============================================
+  (function () {
+    function onNav() {
+      setTimeout(function () {
+        isInitialized = false;
+        if (wrapper && wrapper.parentNode) {
+          wrapper.parentNode.removeChild(wrapper);
+        }
+        wrapper = null;
+        var bar = document.getElementById("noscroll-bar");
+        if (bar && bar.parentNode) { bar.parentNode.removeChild(bar); }
+        currentPage = 1;
+        totalPages  = 1;
+        initialize();
+      }, 600);
+    }
+    var _push    = history.pushState.bind(history);
+    var _replace = history.replaceState.bind(history);
+    history.pushState    = function () { _push.apply(history, arguments);    onNav(); };
+    history.replaceState = function () { _replace.apply(history, arguments); onNav(); };
+    window.addEventListener("popstate",   onNav);
+    window.addEventListener("hashchange", onNav);
+  }());
+
 })();
