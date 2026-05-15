@@ -1,0 +1,16 @@
+# Runtime state — contains real post IDs and metrics snapshots
+marketing/campaign-state.json
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Node
+node_modules/
+
+# Editor
+.DS_Store
+*.swp
+*~
